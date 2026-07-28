@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitMatch SG — Find Your Perfect Personal Trainer</title>
+<style>
+  :root{
+    --ink:#111827;
+    --sub:#6b7280;
+    --line:#e5e7eb;
+    --accent:#4f46e5;
+    --accent-dark:#4338ca;
+    --bg-soft:#f9fafb;
+    --footer:#18181b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:#ffffff;
+  }
+  a{text-decoration:none;color:inherit;}
+
+  /* ---- Top Nav ---- */
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 48px;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:19px;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,#6366f1,#4338ca);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:18px;font-weight:800;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .nav-links a{display:flex;align-items:center;gap:4px;}
+  .nav-links .caret{font-size:11px;color:var(--sub);}
+  .btn-login{
+    padding:9px 20px;
+    border-radius:8px;
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    font-size:14px;
+    font-weight:600;
+  }
+
+  /* ---- Hero ---- */
+  .hero{
+    text-align:center;
+    padding:64px 24px 40px;
+  }
+  .stats-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:10px 8px;
+    font-size:14px;
+    color:var(--sub);
+    margin-bottom:40px;
+  }
+  .stats-pill .stat{
+    padding:0 20px;
+    display:flex;
+    gap:6px;
+    align-items:center;
+  }
+  .stats-pill .stat b{color:var(--ink);font-weight:700;}
+  .stats-pill .divider{width:1px;height:16px;background:var(--line);}
+
+  .hero h1{
+    font-size:56px;
+    font-weight:600;
+    margin:0 0 24px;
+    letter-spacing:-1px;
+  }
+  .hero p{
+    font-size:18px;
+    color:var(--sub);
+    max-width:560px;
+    margin:0 auto 32px;
+    line-height:1.5;
+  }
+  .hero-btns{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#fff;
+    padding:13px 26px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-secondary{
+    background:var(--bg-soft);
+    color:var(--ink);
+    padding:13px 26px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid var(--line);
+    cursor:pointer;
+  }
+
+  /* ---- Latest trainers ---- */
+  .section{
+    padding:48px 48px 0;
+  }
+  .section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .section-head h2{
+    font-size:22px;
+    font-weight:700;
+    margin:0;
+  }
+  .carousel-arrows{
+    display:flex;
+    gap:8px;
+  }
+  .carousel-arrows button{
+    width:32px;height:32px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:#fff;
+    cursor:pointer;
+    font-size:15px;
+    color:var(--sub);
+  }
+  .carousel-arrows button.active{
+    background:#111827;
+    color:#fff;
+    border-color:#111827;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    padding-bottom:56px;
+  }
+  .card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    min-height:190px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:box-shadow .15s ease;
+  }
+  .card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);}
+  .card h3{
+    font-size:16px;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .card .rate{
+    font-size:14px;
+    color:var(--sub);
+  }
+  .card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:18px;
+  }
+  .avatars{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .avatar-group{
+    display:flex;
+  }
+  .avatar{
+    width:24px;height:24px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    border:2px solid #fff;
+    margin-left:-8px;
+  }
+  .avatar:first-child{margin-left:0;}
+  .booked-text{
+    font-size:13px;
+    color:var(--sub);
+  }
+  .apply-link{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .profile-cta{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .trainer-photo{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--bg-soft);
+    border:2px solid #fff;
+    box-shadow:0 0 0 1px var(--line);
+  }
+
+  /* ---- Footer ---- */
+  .footer{
+    background:var(--footer);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 48px;
+    font-size:14px;
+  }
+  .footer .logo{color:#fff;}
+  .footer .logo-mark{background:linear-gradient(135deg,#818cf8,#4f46e5);}
+  .footer .tagline{
+    color:#d1d5db;
+    font-weight:600;
+    font-size:13px;
+  }
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .hero h1{font-size:38px;}
+    .navbar{padding:18px 20px;}
+    .section{padding:36px 20px 0;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="navbar">
+    <a class="logo" href="/">
+      <span class="logo-mark">F</span>
+      FitMatch SG
+    </a>
+    <div class="nav-links">
+      <a href="#">Categories <span class="caret">▾</span></a>
+      <a href="/trainers">Trainers</a>
+      <a href="#">For Gyms</a>
+      <a href="#">About Us</a>
+    </div>
+    <a class="btn-login" href="/login">Log in</a>
+  </div>
+
+  <div class="hero">
+    <div class="stats-pill">
+      <span class="stat">Average session <b>$85/hr</b></span>
+      <span class="divider"></span>
+      <span class="stat">Trainers listed <b>1,240</b></span>
+      <span class="divider"></span>
+      <span class="stat">Sessions booked <b>4,800+</b></span>
+    </div>
+    <h1>Find Your Perfect<br>Personal Trainer</h1>
+    <p>Connect with certified personal trainers across Singapore — from weight loss to strength training, matched to your goals and budget.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="/trainers">Book a Trainer</a>
+      <a class="btn-secondary" href="#how-it-works">How it works</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Latest Trainers</h2>
+      <div class="carousel-arrows">
+        <button>‹</button>
+        <button class="active">›</button>
+      </div>
+    </div>
+    <div class="grid" id="latest-grid"></div>
+  </div>
+
+  <div class="footer">
+    <a class="logo" href="/">
+      <span class="logo-mark">F</span>
+      FitMatch SG
+    </a>
+    <div class="tagline">Singapore's Trusted Personal Trainer Network</div>
+  </div>
+
+<script>
+  const trainers = [
+    {name:"Cardio & Weight Loss Coach", rate:"$70–$110/hr", people:["G","B","R"], colors:["#818cf8","#f472b6","#fbbf24"], booked:"15 booked recently"},
+    {name:"HIIT & Fat Loss Specialist", rate:"$70–$110/hr", people:["H","C","S"], colors:["#34d399","#60a5fa","#f87171"], booked:"45 booked recently"},
+    {name:"Sports Performance Coach", rate:"$100–$180/hr", people:["R","K","E"], colors:["#a78bfa","#fbbf24","#f472b6"], booked:"47 booked recently"},
+    {name:"Rehab & Mobility Trainer", rate:"$85–$120/hr", people:["K","E","V"], colors:["#818cf8","#34d399","#f87171"], booked:"32 booked recently"},
+    {name:"Strength & Conditioning Coach", rate:"$80–$130/hr", people:["L","F","A"], colors:["#f87171","#fbbf24","#818cf8"], booked:"74 booked recently"},
+    {name:"Generalist Personal Trainer", rate:"$60–$100/hr", people:["R","K","E"], colors:["#f472b6","#fbbf24","#a78bfa"], booked:"801 booked recently"},
+    {name:"Yoga & Mobility Instructor", rate:"$60–$90/hr", people:["F","A","P"], colors:["#fbbf24","#34d399","#818cf8"], booked:"34 booked recently"},
+    {name:"Boxing & Muay Thai Coach", rate:"$80–$120/hr", people:["T","M","G"], colors:["#f87171","#a78bfa","#60a5fa"], booked:"28 booked recently"},
+  ];
+
+  function hashCode(str){
+    let h = 0;
+    for(let i=0;i<str.length;i++){ h = (h<<5) - h + str.charCodeAt(i); h |= 0; }
+    return Math.abs(h);
+  }
+  // Real headshot photos (randomuser.me) picked deterministically per trainer name.
+  function seedPhoto(seed){
+    const h = hashCode(seed);
+    const gender = (h % 2 === 0) ? "men" : "women";
+    const idx = h % 100;
+    return `https://randomuser.me/api/portraits/${gender}/${idx}.jpg`;
+  }
+
+  const grid = document.getElementById("latest-grid");
+  trainers.forEach(t=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div>
+        <h3>${t.name}</h3>
+        <div class="rate">${t.rate}</div>
+      </div>
+      <div class="card-footer">
+        <div class="avatars">
+          <div class="avatar-group">
+            ${t.people.map((p,i)=>`<div class="avatar" style="background:${t.colors[i]}">${p}</div>`).join("")}
+          </div>
+          <span class="booked-text">${t.booked}</span>
+        </div>
+        <a href="/trainers" class="profile-cta">
+          <img class="trainer-photo" src="${seedPhoto(t.name)}" alt="${t.name}" loading="lazy">
+          <span class="apply-link">View profile</span>
+        </a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>

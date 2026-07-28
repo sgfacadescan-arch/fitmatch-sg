@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Personal Trainers — FitMatch SG</title>
+<style>
+  :root{
+    --ink:#111827;
+    --sub:#6b7280;
+    --line:#e5e7eb;
+    --accent:#4f46e5;
+    --accent-dark:#4338ca;
+    --bg-soft:#f9fafb;
+    --footer:#18181b;
+    --sidebar-w:88px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:#ffffff;
+  }
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;}
+
+  /* ---- Top bar ---- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-left{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    color:var(--sub);
+  }
+  .topbar-left b{color:var(--ink);font-weight:600;}
+  .topbar-left a{color:var(--accent);text-decoration:underline;font-weight:600;}
+  .info-dot{
+    width:14px;height:14px;border-radius:50%;
+    border:1px solid var(--line);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:9px;color:var(--sub);
+  }
+  .steps{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:var(--sub);
+  }
+  .step{display:flex;align-items:center;gap:8px;}
+  .step-num{
+    width:24px;height:24px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+    transition:all .15s ease;
+  }
+  .step.done .step-num{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .step.done span:last-child{color:var(--accent);font-weight:600;}
+  .step.active .step-num{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .step.active span:last-child{color:var(--accent);font-weight:600;}
+  .step-line{width:32px;height:1px;background:var(--line);}
+  .btn-cta{
+    padding:9px 20px;
+    border-radius:8px;
+    background:var(--ink);
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+  }
+
+  /* ---- Layout ---- */
+  .layout{
+    display:flex;
+  }
+  .sidebar{
+    width:var(--sidebar-w);
+    border-right:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 0;
+    min-height:calc(100vh - 68px);
+  }
+  .sidebar-top, .sidebar-bottom{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:22px;
+    width:100%;
+  }
+  .side-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    font-size:11px;
+    color:var(--sub);
+    cursor:pointer;
+    width:100%;
+    padding:6px 0;
+    background:none;
+    border:none;
+  }
+  .side-item .icon{font-size:18px;}
+  .side-item.active{
+    color:var(--accent);
+    background:#eef2ff;
+    border-radius:10px;
+    margin:0 12px;
+    width:calc(100% - 24px);
+  }
+  .side-item.active .icon{color:var(--accent);}
+
+  .main{
+    flex:1;
+    padding:36px 48px;
+  }
+  .main h1{
+    font-size:28px;
+    font-weight:700;
+    margin:0 0 24px;
+  }
+
+  /* ---- Tabs ---- */
+  .tabs{
+    display:flex;
+    gap:28px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:20px;
+    font-size:15px;
+    color:var(--sub);
+  }
+  .tab{
+    padding-bottom:12px;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+  }
+  .tab.active{
+    color:var(--accent);
+    font-weight:600;
+    border-bottom-color:var(--accent);
+  }
+
+  /* ---- Controls ---- */
+  .controls{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:24px;
+  }
+  .search{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:11px 14px;
+    color:var(--sub);
+    font-size:14px;
+  }
+  .search input{
+    border:none;
+    outline:none;
+    flex:1;
+    font-size:14px;
+    font-family:inherit;
+  }
+  .dropdown{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:11px 16px;
+    font-size:14px;
+    color:var(--ink);
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  .btn-refer{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--accent);
+    color:#fff;
+    padding:11px 18px;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:600;
+    border:none;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+
+  /* ---- Grid ---- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    min-height:158px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:box-shadow .15s ease;
+  }
+  .card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);}
+  .card-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .card-photo{
+    width:36px;height:36px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--bg-soft);
+    flex-shrink:0;
+  }
+  .card h3{
+    font-size:16px;
+    font-weight:700;
+    margin:0;
+    line-height:1.3;
+  }
+  .card .rate{
+    font-size:14px;
+    color:var(--sub);
+  }
+  .card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:16px;
+  }
+  .avatars{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .avatar-group{
+    display:flex;
+  }
+  .avatar{
+    width:24px;height:24px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    border:2px solid #fff;
+    margin-left:-8px;
+  }
+  .avatar:first-child{margin-left:0;}
+  .new-badge{
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;
+  }
+  .booked-text{
+    font-size:13px;
+    color:var(--sub);
+  }
+  .refer-amt{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:4px;
+    white-space:nowrap;
+  }
+
+  /* ---- Pagination ---- */
+  .pagination{
+    display:none;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:32px 0 8px;
+  }
+  .pagination.show{display:flex;}
+  .page-btn{
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#fff;
+    font-size:14px;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .page-btn.nav{color:var(--sub);}
+  .page-btn.active{border-color:var(--ink);font-weight:600;}
+
+  /* ---- Empty state ---- */
+  .empty-state{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:100px 0;
+    color:var(--sub);
+  }
+  .empty-state.show{display:flex;}
+  .empty-state .icon{
+    width:56px;height:56px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+    font-size:22px;
+  }
+  .empty-state h3{
+    font-size:17px;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .empty-state p{margin:0;font-size:14px;}
+
+  /* ---- Footer ---- */
+  .footer{
+    background:var(--footer);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 48px;
+    font-size:14px;
+  }
+  .footer .logo{
+    display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#fff;
+  }
+  .footer .logo-mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,#818cf8,#4f46e5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;
+  }
+  .footer .tagline{color:#d1d5db;font-weight:600;font-size:13px;}
+
+  /* ---- Onboarding modal ---- */
+  .overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(17,24,39,.45);
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    width:480px;
+    max-width:92vw;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+  }
+  .modal-banner{
+    position:relative;
+    height:230px;
+    background:linear-gradient(135deg,#4f46e5,#c084fc);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .modal-banner svg{width:90px;height:90px;opacity:.95;}
+  .modal-close{
+    position:absolute;
+    top:16px;right:16px;
+    width:28px;height:28px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    color:#fff;
+    border:none;
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .modal-body{
+    padding:28px 32px 32px;
+    text-align:center;
+  }
+  .modal-body h2{
+    font-size:20px;
+    margin:0 0 10px;
+  }
+  .modal-body p{
+    font-size:14px;
+    color:var(--sub);
+    line-height:1.6;
+    margin:0 0 22px;
+  }
+  .modal-checklist{
+    text-align:left;
+    margin-bottom:22px;
+  }
+  .check-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .check-row:last-child{border-bottom:none;}
+  .check-circle{
+    width:20px;height:20px;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    flex-shrink:0;
+  }
+  .modal-btn{
+    width:100%;
+    padding:13px;
+    border-radius:9px;
+    background:var(--accent);
+    color:#fff;
+    font-weight:600;
+    font-size:15px;
+    border:none;
+    cursor:pointer;
+  }
+  .modal-dots{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-top:18px;
+  }
+  .dot{
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--line);
+  }
+  .dot.active{background:var(--accent);width:16px;border-radius:3px;}
+
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .steps{display:none;}
+    .main{padding:28px 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      Get <a href="#">Instant trainer matches</a> <span class="info-dot">i</span>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step" id="step1"><span class="step-num">1</span><span>Profile</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="step2"><span class="step-num">2</span><span>Location</span></div>
+      <div class="step-line"></div>
+      <div class="step" id="step3"><span class="step-num">3</span><span>Goals</span></div>
+    </div>
+    <a class="btn-cta" id="topCta" href="/login">Get Started</a>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-top">
+        <div class="side-item active"><span class="icon">🔍</span>Explore</div>
+        <a href="/" class="side-item"><span class="icon">🏠</span>Home</a>
+        <div class="side-item"><span class="icon">📅</span>Bookings</div>
+        <div class="side-item"><span class="icon">💳</span>Payments</div>
+        <div class="side-item"><span class="icon">👤</span>Profile</div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="side-item"><span class="icon">⚙️</span></div>
+        <div class="side-item"><span class="icon">🔔</span></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <h1>Explore Personal Trainers</h1>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="ongoing">Ongoing Coaching</div>
+        <div class="tab" data-tab="onetime">One-time Session</div>
+        <div class="tab" data-tab="directory">Trainer Directory</div>
+      </div>
+
+      <div class="controls">
+        <div class="search">🔍 <input type="text" id="searchInput" placeholder="Type to search"></div>
+        <div class="dropdown">⏱ Priority ⌄</div>
+        <div class="dropdown">≡ Filter ⌄</div>
+        <button class="btn-refer">👤+ Refer &amp; earn</button>
+      </div>
+
+      <div class="grid" id="trainer-grid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="icon">🏋️</div>
+        <h3>No trainers found</h3>
+        <p>Try changing your filters or check back later.</p>
+      </div>
+
+      <div class="pagination" id="pagination">
+        <button class="page-btn nav">‹ Previous</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn nav">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a class="logo" href="/">
+      <span class="logo-mark">F</span>
+      FitMatch SG
+    </a>
+    <div class="tagline">Singapore's Trusted Personal Trainer Network</div>
+  </div>
+
+  <!-- Onboarding modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="modal-banner">
+        <button class="modal-close" id="modalClose">✕</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path id="modalIcon" d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/></svg>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+  function hashCode(str){
+    let h = 0;
+    for(let i=0;i<str.length;i++){ h = (h<<5) - h + str.charCodeAt(i); h |= 0; }
+    return Math.abs(h);
+  }
+  // Real headshot photos (randomuser.me) picked deterministically per trainer name.
+  function seedPhoto(seed){
+    const h = hashCode(seed);
+    const gender = (h % 2 === 0) ? "men" : "women";
+    const idx = h % 100;
+    return `https://randomuser.me/api/portraits/${gender}/${idx}.jpg`;
+  }
+
+  const data = {
+    ongoing: [
+      {name:"Generalist Personal Trainer", rate:"$60 – $100 / hr", people:["R","K","E"], colors:["#f472b6","#fbbf24","#a78bfa"], booked:"2,131 booked this month", refer:"$80"},
+      {name:"Nutrition & Fitness Coach", rate:"$60 – $90 / hr", people:["L","F","A"], colors:["#fbbf24","#818cf8","#f87171"], booked:"44 booked this month", refer:"$60"},
+      {name:"Sports Massage & Recovery Coach", rate:"$60 – $90 / hr", people:["R","K","E"], colors:["#f472b6","#fbbf24","#a78bfa"], booked:"44 booked this month", refer:"$60"},
+      {name:"Rehab & Physio-linked Trainer", rate:"$110 – $200 / hr", people:["L","F","A"], colors:["#fbbf24","#818cf8","#f87171"], booked:"301 booked this month", refer:"$180"},
+      {name:"Strength & Conditioning Coach", rate:"$80 – $130 / hr", people:["T","M","G"], colors:["#fbbf24","#818cf8","#34d399"], booked:"108 booked this month", refer:"$120"},
+      {name:"Bodybuilding & Physique Coach", rate:"$90 – $150 / hr", people:["R","K","E"], colors:["#a78bfa","#818cf8","#f472b6"], booked:"204 booked this month", refer:"$140"},
+      {name:"Sports Performance Coach", rate:"$100 – $180 / hr", people:["V","N","H"], colors:["#818cf8","#f472b6","#a78bfa"], booked:"73 booked this month", refer:"$160"},
+      {name:"Prenatal & Postnatal Fitness Coach", rate:"$90 – $140 / hr", people:[], colors:[], booked:"New opportunity", refer:"$130", isNew:true},
+      {name:"Marathon & Endurance Running Coach", rate:"$80 – $130 / hr", people:["G","B","R"], colors:["#34d399","#f472b6","#f87171"], booked:"59 booked this month", refer:"$120"},
+      {name:"HIIT & Fat Loss Specialists", rate:"$55 – $135 / hr", people:["S","J","L"], colors:["#f87171","#34d399","#818cf8"], booked:"96 booked this month", refer:"$90"},
+      {name:"Boxing & Muay Thai Coach", rate:"$80 – $120 / hr", people:["T","M","G"], colors:["#f87171","#a78bfa","#60a5fa"], booked:"28 booked this month", refer:"$110"},
+      {name:"Yoga & Mobility Instructor", rate:"$60 – $90 / hr", people:["F","A","P"], colors:["#fbbf24","#34d399","#818cf8"], booked:"34 booked this month", refer:"$80"},
+    ],
+    onetime: [
+      {name:"Personal Training Trial Session", rate:"$60 / one-time", people:[], colors:[], booked:"New opportunity", refer:"$40", isNew:true},
+      {name:"Fitness Assessment & Body Scan", rate:"$80 – $120 / one-time", people:["D"], colors:["#818cf8"], booked:"12 booked this month", refer:"$60"},
+      {name:"Sports Injury Movement Screening", rate:"$100 – $150 / one-time", people:["N","H","C"], colors:["#fbbf24","#818cf8","#f87171"], booked:"5 booked this month", refer:"$80"},
+      {name:"Event / Wedding Prep Session", rate:"$90 – $130 / one-time", people:["A","P"], colors:["#fbbf24","#818cf8"], booked:"8 booked this month", refer:"$70"},
+      {name:"Corporate Wellness Workshop", rate:"$300 – $500 / one-time", people:["A","P","J"], colors:["#fbbf24","#818cf8","#f472b6"], booked:"3 booked this month", refer:"$150"},
+      {name:"Group Bootcamp Taster Class", rate:"$40 – $60 / one-time", people:["M","G","B"], colors:["#818cf8","#34d399","#f472b6"], booked:"21 booked this month", refer:"$30"},
+      {name:"Nutrition Consultation (Single)", rate:"$70 – $100 / one-time", people:["F","A","P"], colors:["#fbbf24","#a78bfa","#f472b6"], booked:"5 booked this month", refer:"$50"},
+      {name:"Data-Driven Performance Testing", rate:"$150 – $220 / one-time", people:["N","H","C"], colors:["#fbbf24","#818cf8","#f87171"], booked:"21 booked this month", refer:"$100"},
+      {name:"Pre/Post Natal Movement Screening", rate:"$90 – $140 / one-time", people:["C","S"], colors:["#818cf8","#a78bfa"], booked:"2 booked this month", refer:"$70"},
+      {name:"Outdoor Bootcamp Trial", rate:"$50 – $70 / one-time", people:[], colors:[], booked:"New opportunity", refer:"$40", isNew:true},
+      {name:"Golf Fitness Screening", rate:"$90 – $130 / one-time", people:["C","S","L"], colors:["#818cf8","#a78bfa","#f472b6"], booked:"4 booked this month", refer:"$70"},
+      {name:"Rehab & Physio Movement Assessment", rate:"$110 – $160 / one-time", people:["R","K","E"], colors:["#a78bfa","#818cf8","#f472b6"], booked:"9 booked this month", refer:"$90"},
+    ],
+    directory: [
+      {name:"Certified Strength Coach Network", rate:"$80 – $150 / hr", people:["K","E","V"], colors:["#818cf8","#34d399","#f87171"], booked:"Verified trainer network", refer:"$120", verified:true},
+      {name:"Certified Yoga Instructor Network", rate:"$60 – $100 / hr", people:["F","A","P"], colors:["#fbbf24","#34d399","#818cf8"], booked:"Verified trainer network", refer:"$80", verified:true},
+      {name:"Certified Rehab Trainer Network", rate:"$110 – $200 / hr", people:["L","F","A"], colors:["#fbbf24","#818cf8","#f87171"], booked:"Verified trainer network", refer:"$180", verified:true},
+      {name:"Certified Sports Coach Network", rate:"$100 – $180 / hr", people:["V","N","H"], colors:["#818cf8","#f472b6","#a78bfa"], booked:"Verified trainer network", refer:"$160", verified:true},
+      {name:"Certified Nutrition Coach Network", rate:"$60 – $90 / hr", people:["L","F","A"], colors:["#fbbf24","#818cf8","#f87171"], booked:"Verified trainer network", refer:"$60", verified:true},
+      {name:"Certified Boxing Coach Network", rate:"$80 – $120 / hr", people:["T","M","G"], colors:["#f87171","#a78bfa","#60a5fa"], booked:"Verified trainer network", refer:"$110", verified:true},
+    ]
+  };
+
+  let activeTab = "ongoing";
+  const grid = document.getElementById("trainer-grid");
+  const emptyState = document.getElementById("emptyState");
+  const pagination = document.getElementById("pagination");
+  const searchInput = document.getElementById("searchInput");
+
+  function renderGrid(){
+    const query = searchInput.value.trim().toLowerCase();
+    const list = data[activeTab].filter(t => t.name.toLowerCase().includes(query));
+
+    grid.innerHTML = "";
+    if(list.length === 0){
+      grid.style.display = "none";
+      emptyState.classList.add("show");
+      pagination.classList.remove("show");
+      return;
+    }
+    grid.style.display = "grid";
+    emptyState.classList.remove("show");
+    pagination.classList.toggle("show", activeTab === "onetime" && query === "");
+
+    list.forEach(t=>{
+      const card = document.createElement("div");
+      card.className = "card";
+      let footerHTML = "";
+      if(t.isNew){
+        footerHTML = `
+          <div class="avatars">
+            <div class="new-badge">✦</div>
+            <span class="booked-text">New opportunity</span>
+          </div>
+          <span class="refer-amt">👤+ ${t.refer}</span>
+        `;
+      } else if(t.verified){
+        footerHTML = `
+          <div class="avatars">
+            <div class="new-badge">✓</div>
+            <span class="booked-text">${t.booked}</span>
+          </div>
+          <span class="refer-amt">👤+ ${t.refer}</span>
+        `;
+      } else {
+        footerHTML = `
+          <div class="avatars">
+            <div class="avatar-group">
+              ${t.people.map((p,i)=>`<div class="avatar" style="background:${t.colors[i]}">${p}</div>`).join("")}
+            </div>
+            <span class="booked-text">${t.booked}</span>
+          </div>
+          <span class="refer-amt">👤+ ${t.refer}</span>
+        `;
+      }
+      card.innerHTML = `
+        <div>
+          <div class="card-head">
+            <img class="card-photo" src="${seedPhoto(t.name)}" alt="${t.name}" loading="lazy">
+            <h3>${t.name}</h3>
+          </div>
+          <div class="rate">${t.rate}</div>
+        </div>
+        <div class="card-footer">${footerHTML}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+      tab.classList.add("active");
+      activeTab = tab.dataset.tab;
+      searchInput.value = "";
+      renderGrid();
+    });
+  });
+
+  searchInput.addEventListener("input", renderGrid);
+
+  document.querySelectorAll(".page-btn:not(.nav)").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".page-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  renderGrid();
+
+  /* ---- Header progress state ---- */
+  function setHeaderState(state){
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
+    const cta = document.getElementById("topCta");
+    if(state === "partial"){
+      step1.classList.add("done");
+      step2.classList.add("active");
+      step3.classList.remove("active","done");
+      cta.textContent = "Take Assessment";
+      cta.href = "/login";
+    } else {
+      step1.classList.remove("done","active");
+      step2.classList.remove("done","active");
+      step3.classList.remove("done","active");
+      cta.textContent = "Get Started";
+      cta.href = "/login";
+    }
+  }
+  setHeaderState("initial");
+
+  /* ---- Onboarding modal ---- */
+  const slides = [
+    {
+      icon:'<path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>',
+      html:`<h2>Welcome to FitMatch SG!</h2>
+            <p>Discover top-rated, certified personal trainers across Singapore. Get matched with the right coach for your fitness goals, budget and schedule.</p>
+            <button class="modal-btn" id="modalNext1">Next</button>`
+    },
+    {
+      icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+      html:`<h2>Get Matched Instantly</h2>
+            <p>Tell us your goals and location — we'll surface curated trainer profiles picked specifically for you, from weight loss to strength training.</p>
+            <button class="modal-btn" id="modalNext2">Next</button>`
+    },
+    {
+      icon:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>',
+      html:`<h2>Get prequalified in 3 steps</h2>
+            <p>Complete your profile, and take a short goals assessment. Once prequalified, you're eligible for instant trainer matches.</p>
+            <div class="modal-checklist">
+              <div class="check-row"><span class="check-circle"></span> Profile</div>
+              <div class="check-row"><span class="check-circle"></span> Location</div>
+              <div class="check-row"><span class="check-circle"></span> Goals Assessment</div>
+            </div>
+            <button class="modal-btn" id="modalFinish">Get pre-qualified</button>`
+    }
+  ];
+  let slideIndex = 0;
+  const modalBody = document.getElementById("modalBody");
+  const modalIcon = document.getElementById("modalIcon").parentElement;
+  const overlay = document.getElementById("overlay");
+
+  function renderSlide(){
+    const s = slides[slideIndex];
+    modalIcon.innerHTML = s.icon;
+    modalBody.innerHTML = s.html + `<div class="modal-dots">${slides.map((_,i)=>`<span class="dot ${i===slideIndex?'active':''}"></span>`).join("")}</div>`;
+    if(document.getElementById("modalNext1")) document.getElementById("modalNext1").onclick = ()=>{slideIndex=1; renderSlide();};
+    if(document.getElementById("modalNext2")) document.getElementById("modalNext2").onclick = ()=>{slideIndex=2; renderSlide();};
+    if(document.getElementById("modalFinish")) document.getElementById("modalFinish").onclick = ()=>{
+      overlay.classList.remove("show");
+      setHeaderState("partial");
+    };
+  }
+  document.getElementById("modalClose").addEventListener("click", ()=>{
+    overlay.classList.remove("show");
+  });
+
+  window.addEventListener("load", ()=>{
+    slideIndex = 0;
+    renderSlide();
+    overlay.classList.add("show");
+  });
+</script>
+
+</body>
+</html>
